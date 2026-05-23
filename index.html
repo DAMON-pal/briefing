@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>每日早间简报 2026-05-23</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 16px;
+    color: #1a1a2e;
+  }
+  .container {
+    max-width: 420px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 24px 20px;
+    color: #fff;
+    text-align: center;
+  }
+  .header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .header p { font-size: 13px; opacity: 0.85; }
+
+  /* 语音播放条 */
+  .player-bar {
+    background: #f8f9ff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .play-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s;
+  }
+  .play-btn:active { transform: scale(0.92); }
+  .play-btn.playing { animation: pulse 1.5s infinite; }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(102,126,234,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(102,126,234,0); }
+  }
+  .player-info { flex: 1; min-width: 0; }
+  .player-title { font-size: 13px; font-weight: 600; color: #1a1a2e; margin-bottom: 4px; }
+  .player-subtitle { font-size: 11px; color: #888; }
+  .progress-bar {
+    flex: 1; height: 4px; background: #e0e0e0; border-radius: 2px; position: relative; cursor: pointer; margin-top: 8px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px; transition: width 0.3s;
+  }
+  .time-labels { display: flex; justify-content: space-between; font-size: 10px; color: #aaa; margin-top: 2px; }
+
+  /* 内容区 */
+  .content { padding: 16px 20px 24px; }
+  .section { margin-bottom: 20px; }
+  .section-title {
+    font-size: 14px; font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .tag-politics { background: #e8f0fe; color: #2b5aed; }
+  .tag-economy  { background: #e6f7ee; color: #0f9b56; }
+  .tag-tech     { background: #fce8f0; color: #d4337a; }
+  .tag-society  { background: #fff3e0; color: #e65100; }
+
+  .news-item {
+    display: flex; gap: 10px; padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: flex-start;
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-num {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: #f0f2ff; color: #667eea;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .news-body { flex: 1; min-width: 0; }
+  .news-cn { font-size: 13px; font-weight: 500; color: #1a1a2e; line-height: 1.5; }
+  .news-en { font-size: 11px; color: #888; line-height: 1.5; margin-top: 2px; }
+
+  /* 箴言 & 励志 */
+  .quote-box {
+    background: linear-gradient(135deg, #f8f9ff, #f0f2ff);
+    border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    border-left: 4px solid #667eea;
+  }
+  .quote-label { font-size: 11px; color: #667eea; font-weight: 600; margin-bottom: 6px; letter-spacing: 1px; }
+  .quote-cn { font-size: 15px; font-weight: 600; color: #1a1a2e; line-height: 1.6; margin-bottom: 6px; }
+  .quote-en { font-size: 12px; color: #666; line-height: 1.6; font-style: italic; }
+
+  .footer {
+    text-align: center; padding: 16px; font-size: 11px; color: #bbb;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* 分享提示 */
+  .share-hint {
+    text-align: center; padding: 10px; font-size: 12px; color: #667eea;
+    background: #f8f9ff; cursor: pointer; border-top: 1px solid #eee;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- 头部 -->
+  <div class="header">
+    <h1>📰 每日早间简报</h1>
+    <p>2026年5月23日 星期六 · Daily Morning Briefing</p>
+  </div>
+
+  <!-- 语音播放条 -->
+  <div class="player-bar" id="playerBar">
+    <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+    <div style="flex:1; min-width:0;">
+      <div class="player-title" id="playerTitle">点击播放 语音播报</div>
+      <div class="player-subtitle" id="playerSubtitle">Daily Morning Briefing · 2026-05-23</div>
+      <div class="progress-bar" id="progressBar" onclick="seek(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="time-labels">
+        <span id="timeCurrent">0:00</span>
+        <span id="timeTotal">--:--</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新闻内容 -->
+  <div class="content">
+
+    <!-- 时政 -->
+    <div class="section">
+      <div class="section-title tag-politics">🏛️ 时政 Politics</div>
+      <div class="news-item"><div class="news-num">1</div><div class="news-body"><div class="news-cn">中巴建交75周年，习近平呼吁深化全方位合作</div><div class="news-en">China, Pakistan mark 75 years of diplomatic ties; Xi calls for deeper all-round cooperation</div></div></div>
+      <div class="news-item"><div class="news-num">2</div><div class="news-body"><div class="news-cn">王毅：关闭霍尔木兹海峡不符合国际共同利益</div><div class="news-en">FM Wang Yi: Closing Hormuz Strait not in global interest; political solution needed</div></div></div>
+      <div class="news-item"><div class="news-num">3</div><div class="news-body"><div class="news-cn">解放军誓言挫败任何"台独"分裂势力的挑衅</div><div class="news-en">PLA vows to foil any "Taiwan independence" provocations; Defense Ministry issues warning</div></div></div>
+      <div class="news-item"><div class="news-num">4</div><div class="news-body"><div class="news-cn">国务院印发意见，推进未落户常住人口公共服务均等化</div><div class="news-en">State Council issues guidance to equalize public services for unregistered urban residents</div></div></div>
+    </div>
+
+    <!-- 财经 -->
+    <div class="section">
+      <div class="section-title tag-economy">💹 财经 Economy</div>
+      <div class="news-item"><div class="news-num">5</div><div class="news-body"><div class="news-cn">英伟达Q1营收816亿美元，同比增长85%，大超预期</div><div class="news-en">Nvidia Q1 revenue jumps 85% YoY to $81.6B, beating market expectations</div></div></div>
+      <div class="news-item"><div class="news-num">6</div><div class="news-body"><div class="news-cn">中国拿下全球超九成超大型油轮订单，排至2030年</div><div class="news-en">China secures over 90% of global VLCC new orders; shipyard backlog extends to 2030</div></div></div>
+      <div class="news-item"><div class="news-num">7</div><div class="news-body"><div class="news-cn">郑州商品交易所正式向境外交易者开放聚酯期货期权板块</div><div class="news-en">Zhengzhou Commodity Exchange opens polyester futures & options to overseas traders across 7 products</div></div></div>
+      <div class="news-item"><div class="news-num">8</div><div class="news-body"><div class="news-cn">证监会拟决定没收老虎、富途、长桥境内外全部违法所得</div><div class="news-en">CSRC proposes confiscating all domestic and overseas proceeds of Tiger, Futu, and Longbridge</div></div></div>
+    </div>
+
+    <!-- 科技 -->
+    <div class="section">
+      <div class="section-title tag-tech">🤖 科技 Technology</div>
+      <div class="news-item"><div class="news-num">9</div><div class="news-body"><div class="news-cn">AI编码热潮：非程序员借助AI工具数小时内完成应用开发</div><div class="news-en">AI coding boom: non-programmers build apps in hours; "vibe coding" fuels micro-entrepreneurship</div></div></div>
+      <div class="news-item"><div class="news-num">10</div><div class="news-body"><div class="news-cn">国产骨粘合剂同时获中国和美国监管部门快速审评资格</div><div class="news-en">China's self-developed bone adhesive granted fast-track review in both China and U.S., a historic breakthrough</div></div></div>
+      <div class="news-item"><div class="news-num">11</div><div class="news-body"><div class="news-cn">特斯拉官宣监督版FSD将登陆中国，正急招9城测试技师</div><div class="news-en">Tesla announces supervised FSD to launch in China; recruiting test engineers in 9 cities</div></div></div>
+      <div class="news-item"><div class="news-num">12</div><div class="news-body"><div class="news-cn">OpenAI推理模型成功解决困扰数学家80年的单位距离问题</div><div class="news-en">OpenAI reasoning model solves 80-year-old unit distance problem, stunning the mathematics community</div></div></div>
+    </div>
+
+    <!-- 社会 -->
+    <div class="section">
+      <div class="section-title tag-society">🌏 社会 Society</div>
+      <div class="news-item"><div class="news-num">13</div><div class="news-body"><div class="news-cn">广东正式进入"龙舟水"降水集中期，预计全省雨量450毫米</div><div class="news-en">Guangdong enters "Dragon Boat Water" rain period; province-wide rainfall expected to reach 450mm</div></div></div>
+      <div class="news-item"><div class="news-num">14</div><div class="news-body"><div class="news-cn">桂林米粉店因对游客实行双重价格被查，监管部门责令停业</div><div class="news-en">Guilin rice noodle shop shut down after charging tourists double the local price; regulator orders rectification</div></div></div>
+      <div class="news-item"><div class="news-num">15</div><div class="news-body"><div class="news-cn">上海记录在册野鸟种类达543种，生物多样保护领跑全球</div><div class="news-en">Shanghai records 543 wild bird species, leading global megacities in biodiversity conservation</div></div></div>
+    </div>
+
+    <!-- 人生箴言 -->
+    <div class="quote-box">
+      <div class="quote-label">💬 人生箴言 · LIFE WISDOM</div>
+      <div class="quote-cn">"知人者智，自知者明。"</div>
+      <div class="quote-en">"Knowing others is wisdom; knowing oneself is enlightenment." — Tao Te Ching</div>
+    </div>
+
+    <!-- 每日励志 -->
+    <div class="quote-box">
+      <div class="quote-label">🚀 每日励志 · WORDS OF ENCOURAGEMENT</div>
+      <div class="quote-cn">每一个今天的努力，都是明天最好的铺垫。不必焦虑结果，只管全力以赴。</div>
+      <div class="quote-en">Every effort you make today lays the foundation for a better tomorrow. Don't anxious about the outcome—just give it your all.</div>
+    </div>
+
+  </div><!-- /content -->
+
+  <div class="footer">
+    📅 每日早间简报 by WorkBuddy · 每日06:00自动推送<br>
+    Auto-generated by WorkBuddy · Delivered daily at 06:00
+  </div>
+
+  <div class="share-hint" onclick="shareToMoments()">📤 分享到朋友圈 Share to Moments</div>
+</div>
+
+<script>
+// ===== 语音播报功能 (Web Speech API) =====
+let speech = null;
+let isPlaying = false;
+let speechQueue = [];
+let currentIndex = 0;
+
+// 构建播报文本
+const briefingText = `
+每日早间简报，2026年5月23日，星期六。
+
+时政要闻：
+第一条，中巴建交75周年，习近平呼吁深化全方位合作。
+第二条，王毅表示，关闭霍尔木兹海峡不符合国际共同利益。
+第三条，解放军誓言挫败任何台独分裂势力的挑衅。
+第四条，国务院印发意见，推进未落户常住人口公共服务均等化。
+
+财经动态：
+第五条，英伟达第一季度营收816亿美元，同比增长85%，大超预期。
+第六条，中国拿下全球超九成超大型油轮订单，订单已排至2030年。
+第七条，郑州商品交易所正式向境外交易者开放聚酯期货期权板块。
+第八条，证监会拟决定没收老虎、富途、长桥境内外全部违法所得。
+
+科技前沿：
+第九条，AI编码热潮兴起，非程序员借助AI工具数小时内完成应用开发。
+第十条，国产骨粘合剂同时获中国和美国监管部门快速审评资格。
+第十一条，特斯拉官宣监督版FSD将登陆中国，正急招9城测试技师。
+第十二条，OpenAI推理模型成功解决困扰数学家80年的单位距离问题。
+
+社会民生：
+第十三条，广东正式进入龙舟水降水集中期，预计全省雨量450毫米。
+第十四条，桂林米粉店因对游客实行双重价格被查，责令停业整改。
+第十五条，上海记录在册野鸟种类达543种，生物多样性保护领跑全球。
+
+人生箴言：知人者智，自知者明。——道德经。
+译文：Knowing others is wisdom; knowing oneself is enlightenment.
+
+每日励志：每一个今天的努力，都是明天最好的铺垫。不必焦虑结果，只管全力以赴。
+
+以上是今日早间简报全部内容，祝您今天工作顺利！
+`;
+
+function togglePlay() {
+  const btn = document.getElementById('playBtn');
+  if (isPlaying) {
+    stopPlay();
+  } else {
+    startPlay();
+  }
+}
+
+function startPlay() {
+  if (!('speechSynthesis' in window)) {
+    alert('您的浏览器不支持语音播报，请使用Chrome或Edge浏览器');
+    return;
+  }
+  isPlaying = true;
+  const btn = document.getElementById('playBtn');
+  btn.textContent = '⏸';
+  btn.classList.add('playing');
+  document.getElementById('playerTitle').textContent = '正在播报中...';
+
+  speech = new SpeechSynthesisUtterance();
+  speech.text = briefingText;
+  speech.lang = 'zh-CN';
+  speech.rate = 1.0;
+  speech.pitch = 1.0;
+  speech.volume = 1.0;
+
+  // 尝试选择中文语音
+  const voices = speechSynthesis.getVoices();
+  const zhVoice = voices.find(v => v.lang.startsWith('zh'));
+  if (zhVoice) speech.voice = zhVoice;
+
+  speech.onend = () => {
+    isPlaying = false;
+    btn.textContent = '▶';
+    btn.classList.remove('playing');
+    document.getElementById('playerTitle').textContent = '播报完成 ✓';
+    document.getElementById('progressFill').style.width = '100%';
+  };
+  speech.onerror = () => {
+    isPlaying = false;
+    btn.textContent = '▶';
+    btn.classList.remove('playing');
+    document.getElementById('playerTitle').textContent = '播报出错，请重试';
+  };
+
+  // 模拟进度条
+  simulateProgress();
+  speechSynthesis.speak(speech);
+}
+
+function stopPlay() {
+  speechSynthesis.cancel();
+  isPlaying = false;
+  const btn = document.getElementById('playBtn');
+  btn.textContent = '▶';
+  btn.classList.remove('playing');
+  document.getElementById('playerTitle').textContent = '已暂停 · 点击继续';
+}
+
+function simulateProgress() {
+  const fill = document.getElementById('progressFill');
+  const totalDuration = briefingText.length * 80; // 估算总时长(ms)
+  const startTime = Date.now();
+  function update() {
+    if (!isPlaying) return;
+    const elapsed = Date.now() - startTime;
+    const pct = Math.min(100, (elapsed / totalDuration) * 100);
+    fill.style.width = pct + '%';
+    const sec = Math.floor(elapsed / 1000);
+    document.getElementById('timeCurrent').textContent = Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
+    if (pct < 100) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// 预加载语音列表
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+
+// 分享到朋友圈（复制链接提示）
+function shareToMoments() {
+  if (navigator.share) {
+    navigator.share({
+      title: '每日早间简报 2026-05-23',
+      text: '📰 今日15条热点新闻双语速览 + 语音播报',
+      url: window.location.href
+    });
+  } else {
+    // 复制链接
+    const url = window.location.href;
+    if (url.includes('file://')) {
+      alert('请将此HTML文件上传到服务器后，再分享链接到朋友圈。\n\n或者：截图保存此页面，直接发朋友圈！');
+    } else {
+      navigator.clipboard.writeText(url).then(() => {
+        alert('链接已复制！请打开微信朋友圈粘贴分享 📤');
+      }).catch(() => {
+        alert('请手动复制浏览器地址栏链接，分享到朋友圈 📤');
+      });
+    }
+  }
+}
+
+// 设置总时长（估算）
+window.addEventListener('load', () => {
+  const estSeconds = Math.ceil(briefingText.length * 80 / 1000);
+  const m = Math.floor(estSeconds / 60);
+  const s = estSeconds % 60;
+  document.getElementById('timeTotal').textContent = m + ':' + String(s).padStart(2,'0');
+});
+</script>
+</body>
+</html>
